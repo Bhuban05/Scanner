@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: algo-network-scanner
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/scanner_db}
+    username: ${DB_USERNAME:scanner}
+    password: ${DB_PASSWORD:scanner_dev_password}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8081}
+  error:
+    include-stacktrace: never
+
+app:
+  security:
+    jwt:
+      # Base64-encoded 256-bit (or longer) secret. MUST be overridden outside local development.
+      secret: ${JWT_SECRET:ZGV2LW9ubHktc2VjcmV0LWNoYW5nZS1tZS1iZWZvcmUtZGVwbG95bWVudC0xMjM0NTY3ODkw}
+      access-token-minutes: ${JWT_ACCESS_MINUTES:15}
+      refresh-token-days: ${JWT_REFRESH_DAYS:7}
+      issuer: algo-network-scanner
+    cors:
+      allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+    rate-limit:
+      # Max authentication attempts per client IP within the window.
+      auth-requests-per-window: ${AUTH_RATE_LIMIT:20}
+      window-seconds: 60
+
+logging:
+  level:
+    com.project.scanner: INFO

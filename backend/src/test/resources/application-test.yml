@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:scanner_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  security:
+    jwt:
+      secret: dGVzdC1vbmx5LXNlY3JldC10ZXN0LW9ubHktc2VjcmV0LTEyMzQ1Njc4OTA=
+    rate-limit:
+      auth-requests-per-window: 1000
